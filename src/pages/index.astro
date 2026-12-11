@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Base>
+  <main>
+    <h1>{SITE.name}</h1>
+    <p class="lead">I build small, fast tools for macOS that stay out of your way.</p>
+
+    <h2>Projects</h2>
+    <section class="card">
+      <h3><a href="https://vasylherman.github.io/UDSpace/">UDSpace</a></h3>
+      <p>A keyboard-driven tiling window manager for macOS, written in Rust. Every window in its place, every app one key away.</p>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/6nrQJtmU0jM" title="UDSpace in 30 seconds" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <pre>brew install --cask vasylherman/tap/udspace
+udspace preset</pre>
+      <p class="more"><a href="https://vasylherman.github.io/UDSpace/">Docs</a> · <a href="https://github.com/VasylHerman/UDSpace">Code</a></p>
+    </section>
+    <section class="card">
+      <h3><a href="https://github.com/VasylHerman/break-reminder">break-reminder</a></h3>
+      <p>A macOS menu bar app that counts work and rest time and reminds you to take a break.</p>
+    </section>
+
+    {posts.length > 0 && (
+      <>
+        <h2>Posts</h2>
+        <ul class="posts">
+          {posts.map((p) => <li><time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time> <a href={`/posts/${p.id}/`}>{p.data.title}</a></li>)}
+        </ul>
+      </>
+    )}
+
+    <h2>Elsewhere</h2>
+    <div class="links">
+      {SITE.links.map((l) => <a href={l.url} rel="me">{l.name}</a>)}
+    </div>
+  </main>
+</Base>
+
+<style>
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 16px; background: #111; }
+  .card h3 { margin: 0 0 6px; font-size: 22px; }
+  .card p { margin: 0 0 12px; color: var(--dim); }
+  .card .more { margin: 12px 0 0; }
+  .card pre { background: var(--bg); }
+  .video { position: relative; aspect-ratio: 16 / 9; margin: 14px 0; border-radius: 10px; overflow: hidden; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .posts { list-style: none; padding: 0; margin: 0; }
+  .posts li { margin: 0 0 8px; }
+  .posts time { color: var(--dim); font-variant-numeric: tabular-nums; margin-right: 12px; }
+</style>

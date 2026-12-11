@@ -1,0 +1,69 @@
+---
+import { SITE } from '../site';
+
+interface Props { title?: string; description?: string; type?: 'website' | 'article'; date?: Date; }
+const { title = SITE.title, description = SITE.description, type = 'website', date } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/og.png', Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: Astro.site,
+  sameAs: SITE.links.map((l) => l.url),
+};
+const article = date && {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: date.toISOString(),
+  author: { '@type': 'Person', name: SITE.name, url: Astro.site },
+  mainEntityOfPage: canonical,
+};
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="author" content={SITE.name}>
+  <meta name="google-site-verification" content="J7k8LvcxHo4JSfx89e_a20zb-IjMqsGKqAkbgJvdtBg">
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="sitemap" href="/sitemap-index.xml">
+  <link rel="alternate" type="application/rss+xml" title={SITE.name} href="/rss.xml">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:type" content={type}>
+  <meta property="og:site_name" content={SITE.name}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={image}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json" set:html={JSON.stringify(article || person)} />
+  <style is:global>
+    :root { --bg: #0b0b0b; --fg: #f2f2f2; --dim: #9a9a9a; --acc: #ff7a45; --line: #222; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 680px; margin: 0 auto; padding: 72px 24px 56px; }
+    h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
+    .lead { color: var(--dim); font-size: 20px; margin: 0 0 40px; }
+    h2 { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); margin: 48px 0 16px; }
+    a { color: var(--acc); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    pre, code { font: 14px/1.7 Menlo, monospace; }
+    pre { background: #111; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; }
+    nav { max-width: 680px; margin: 0 auto; padding: 24px 24px 0; }
+    footer { max-width: 680px; margin: 0 auto; padding: 0 24px 40px; color: #555; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <slot />
+  <footer>© {SITE.name}</footer>
+</body>
+</html>
