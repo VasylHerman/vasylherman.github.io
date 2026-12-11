@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vasyl Herman</title>
+<meta name="description" content="Vasyl Herman builds small, fast tools for macOS. Author of UDSpace.">
+<style>
+  :root { --bg: #0b0b0b; --fg: #f2f2f2; --dim: #9a9a9a; --acc: #ff7a45; --line: #222; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 72px 24px 56px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
+  .lead { color: var(--dim); font-size: 20px; margin: 0 0 40px; }
+  h2 { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--acc); margin: 48px 0 16px; }
+  a { color: var(--acc); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 16px; background: #111; }
+  .card h3 { margin: 0 0 6px; font-size: 22px; }
+  .card p { margin: 0 0 12px; color: var(--dim); }
+  .video { position: relative; aspect-ratio: 16 / 9; margin: 14px 0; border-radius: 10px; overflow: hidden; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  code { display: block; background: #0b0b0b; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font: 14px/1.7 Menlo, monospace; color: var(--fg); white-space: pre; overflow-x: auto; }
+  .links { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer { margin-top: 56px; color: #555; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vasyl Herman</h1>
+  <p class="lead">I build small, fast tools for macOS that stay out of your way.</p>
+
+  <h2>Projects</h2>
+  <div class="card">
+    <h3><a href="https://vasylherman.github.io/UDSpace/">UDSpace</a></h3>
+    <p>A keyboard-driven tiling window manager for macOS, written in Rust. Every window in its place, every app one key away.</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/6nrQJtmU0jM" title="UDSpace in 30 seconds" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <code>brew install --cask vasylherman/tap/udspace
+udspace preset</code>
+    <p style="margin:12px 0 0"><a href="https://vasylherman.github.io/UDSpace/">Docs</a> · <a href="https://github.com/VasylHerman/UDSpace">Code</a></p>
+  </div>
+  <div class="card">
+    <h3><a href="https://github.com/VasylHerman/break-reminder">break-reminder</a></h3>
+    <p>A macOS menu bar app that counts work and rest time and reminds you to take a break.</p>
+  </div>
+
+  <h2>Elsewhere</h2>
+  <div class="links">
+    <a href="https://github.com/VasylHerman">GitHub</a>
+    <a href="https://www.youtube.com/watch?v=6nrQJtmU0jM">YouTube</a>
+    <a href="https://prettysolution.com">prettysolution.com</a>
+  </div>
+
+  <footer>© Vasyl Herman</footer>
+</main>
+</body>
+</html>
